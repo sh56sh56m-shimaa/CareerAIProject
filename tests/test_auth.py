@@ -57,6 +57,7 @@ def test_validation_messages(tmp_path):
     assert not register_user("", "a@b.com", "Passw0rd1", "Student", users_file)[0]
     assert not register_user("Sara", "not-an-email", "Passw0rd1", "Student", users_file)[0]
     assert not register_user("Sara", "a@b.com", "short", "Student", users_file)[0]
+    assert not register_user("Sara", "a@b.com", "NoNumbersHere", "Student", users_file)[0]
     assert not register_user("Sara", "a@b.com", "Passw0rd1", "Wizard", users_file)[0]
 
 

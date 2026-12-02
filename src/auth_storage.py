@@ -109,8 +109,8 @@ def register_user(full_name: str, email: str, password: str, role: str,
         return False, "Please enter your full name."
     if not EMAIL_PATTERN.match(email):
         return False, "Please enter a valid email address."
-    if len(password or "") < MIN_PASSWORD_LENGTH:
-        return False, f"Password must be at least {MIN_PASSWORD_LENGTH} characters."
+    if len(password or "") < MIN_PASSWORD_LENGTH or not re.search(r"\d", password):
+        return False, f"Password must be at least {MIN_PASSWORD_LENGTH} characters and include a number."
     if role not in ROLES:
         return False, "Please choose a valid role."
 
