@@ -73,3 +73,39 @@ def test_password_strength_levels():
     assert password_strength("abc")[0] == 0
     assert password_strength("Passw0rd!")[0] == 4
     assert json.dumps(password_strength("Passw0rd1"))
+
+
+# ------------------------------------------------ profile page helpers
+from src.auth_storage import add_assessment, change_password, update_user_profile  # noqa: E402
+
+
+def test_update_profile_name_and_role(tmp_path):
+    f = tmp_path / "users.json"
+    register_user("Sara", "sara@example.com", "Passw0rd1", "Student", f)
+    assert update_user_profile("sara@example.com", "Sara Ali", "Fresh Graduate", f)[0]
+    user = authenticate("sara@example.com", "Passw0rd1", f)
+    assert user["full_name"] == "Sara Ali" and user["role"] == "Fresh Graduate"
+    assert not update_user_profile("sara@example.com", "", "Student", f)[0]
+    assert not update_user_profile("sara@example.com", "Sara", "Wizard", f)[0]
+
+
+def test_change_password(tmp_path):
+    f = tmp_path / "users.json"
+    register_user("Sara", "sara@example.com", "Passw0rd1", "Student", f)
+    assert not change_password("sara@example.com", "wrong", "NewPassw0rd", f)[0]
+    assert not change_password("sara@example.com", "Passw0rd1", "short", f)[0]
+    assert change_password("sara@example.com", "Passw0rd1", "NewPassw0rd", f)[0]
+    assert authenticate("sara@example.com", "Passw0rd1", f) is None
+    assert authenticate("sara@example.com", "NewPassw0rd", f)
+    assert "NewPassw0rd" not in f.read_text(encoding="utf-8")
+
+
+def test_assessment_history_is_saved_and_survives_login(tmp_path):
+    f = tmp_path / "users.json"
+    register_user("Sara", "sara@example.com", "Passw0rd1", "Student", f)
+    history = add_assessment("sara@example.com", {"skills": ["Python"]}, [{"title": "Data Analyst", "score": 73.5}], f)
+    assert len(history) == 1
+    user = authenticate("sara@example.com", "Passw0rd1", f)
+    assert user["assessment_history"][0]["results"][0]["title"] == "Data Analyst"
+    assert "password_hash" not in user
+    assert add_assessment("nobody@example.com", {}, [], f) is None

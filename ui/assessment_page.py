@@ -4,8 +4,11 @@ The user picks skills, interests, level and work types. The options come from th
 real dataset, so every chip is something the model understands.
 """
 
+from dataclasses import asdict
+
 import streamlit as st
 
+from src.auth_storage import add_assessment
 from src.data_loader import get_unique_options
 from src.recommendation_engine import MIN_SELECTIONS, UserProfile
 
@@ -51,7 +54,11 @@ def _submit(pages) -> None:
         st.session_state["as_message"] = ("error", message)
         return
     st.session_state["profile"] = profile
-    st.session_state["results"] = recommender.recommend(profile)
+    results = recommender.recommend(profile)
+    st.session_state["results"] = results
+    history = add_assessment(st.session_state["user"]["email"], asdict(profile), results)
+    if history is not None:
+        st.session_state["user"]["assessment_history"] = history
     if "results" in pages:
         go_to("results")
     else:

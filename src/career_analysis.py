@@ -48,7 +48,7 @@ def build_learning_direction(career_title: str, level: str, missing_skills: List
 
 def build_next_steps(level: str, missing_skills: List[str], technologies: List[str],
                      learning_topics: List[str]) -> List[str]:
-    """Return up to 4 concrete next steps for the results card."""
+    """Return 3 concrete next steps for the results card."""
     steps: List[str] = []
     if missing_skills:
         steps.append(f"Learn the missing skills: {', '.join(missing_skills[:3])}.")

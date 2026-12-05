@@ -377,6 +377,43 @@ section[data-testid="stSidebar"] .st-key-logout_btn button { border: 1px solid r
 .limits { background:#FFF8DD; border-radius:22px; padding:1.6rem 1.8rem; margin:1rem 0; } .limits h3 { margin:0; color:#5C3B00; }
 .limits ul { margin:1rem 0 0; color:#6B4A00; line-height:1.9; }
 .about-foot { color:%MUTED%; font-size:.8rem; }
+
+/* chat */
+.st-key-chat_head, .st-key-chat_main, .st-key-chat_topics { background:#fff; border-radius:24px; padding:1.5rem 1.8rem; margin-bottom:1.2rem; box-shadow:0 10px 30px rgba(15,32,68,.05); }
+.session-pill { display:inline-block; background:%PALE_BLUE%; color:%ROYAL%; font-size:.75rem; font-weight:600; border-radius:999px; padding:.35rem .9rem; margin-bottom:.6rem; }
+.st-key-chat_box [data-testid="stChatMessage"] { background:%FIELD%; border-radius:18px; padding:.9rem 1.1rem; margin-bottom:.8rem; }
+.st-key-chat_box [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { background:%NAVY%; }
+.st-key-chat_box [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) * { color:#fff; }
+.ctx-card, .ctx-top { background:#fff; }
+.ctx-card { border-radius:24px; padding:1.5rem 1.6rem 1.4rem; margin-bottom:1.2rem; background:#fff; box-shadow:0 10px 30px rgba(15,32,68,.05); }
+.ctx-card h3 { margin:0; font-size:1.25rem; color:%NAVY%; }
+.ctx-user { display:flex; gap:.8rem; align-items:center; background:%FIELD%; border-radius:16px; padding:.8rem 1rem; margin:1rem 0; }
+.ctx-user b { display:block; color:%INK%; } .ctx-user small { color:%MUTED%; }
+.ctx-top { background:%FIELD%; border-radius:16px; padding:1rem; margin-bottom:1rem; }
+.ctx-title { font-size:1.4rem; font-weight:800; color:%NAVY%; margin:.3rem 0 .6rem; } .fit { color:%ROYAL%; }
+.ctx-note { color:%MUTED%; font-size:.78rem; background:%FIELD%; border-radius:16px; padding:1rem 1.2rem; margin-top:.6rem; }
+.st-key-chat_topics button { text-align:left; justify-content:flex-start; background:%FIELD%; border:none; border-radius:14px; margin-bottom:.4rem; min-height:56px; }
+.st-key-chat_main button p { font-size:.8rem; }
+
+/* profile */
+.profile-eyebrow { color:%ROYAL%; font-weight:700; font-size:.72rem; letter-spacing:.12em; }
+.st-key-profile_hero, .st-key-profile_saved, .st-key-profile_history, .st-key-profile_edit_panel, .st-key-profile_password_panel { background:#fff; border-radius:24px; padding:1.6rem 1.9rem; margin-bottom:1.2rem; box-shadow:0 10px 30px rgba(15,32,68,.05); }
+.profile-identity { display:flex; align-items:center; gap:1.1rem; }
+.profile-avatar { width:76px; height:76px; border-radius:50%; background:%LIGHT_BLUE%; color:%NAVY%; display:flex; align-items:center; justify-content:center; font-size:1.7rem; font-weight:800; flex:0 0 auto; }
+.profile-name { font-size:1.7rem; font-weight:800; color:%NAVY%; letter-spacing:-0.02em; }
+.profile-role { background:%PALE_BLUE%; color:%ROYAL%; font-size:.72rem; font-weight:700; border-radius:999px; padding:.25rem .7rem; margin-left:.8rem; vertical-align:middle; }
+.profile-meta { color:%MUTED%; font-size:.92rem; margin-top:.2rem; } .profile-meta span { margin:0 .4rem; }
+.profile-account-label { color:%MUTED%; font-size:.68rem; letter-spacing:.1em; font-weight:700; } .profile-account-value { color:#12703A; font-weight:700; }
+.profile-stat { display:flex; gap:.8rem; align-items:center; background:%FIELD%; border-radius:16px; padding:1rem 1.1rem; margin-top:1rem; }
+.profile-stat small { display:block; color:%MUTED%; font-size:.66rem; letter-spacing:.1em; font-weight:700; } .profile-stat b { color:%INK%; font-size:.95rem; }
+.profile-stat-icon { width:38px; height:38px; border-radius:12px; background:#fff; color:%ROYAL%; display:flex; align-items:center; justify-content:center; font-weight:800; flex:0 0 auto; }
+.profile-stat-dark { background:%NAVY%; } .profile-stat-dark small { color:%LIGHT_BLUE%; } .profile-stat-dark b { color:#fff; }
+.profile-section-title { font-size:1.3rem; font-weight:800; color:%NAVY%; } .profile-section-sub { color:%MUTED%; font-size:.9rem; margin:.2rem 0 1rem; }
+.profile-field { margin-bottom:1.1rem; } .profile-field small { display:block; color:%MUTED%; font-size:.68rem; letter-spacing:.1em; font-weight:700; margin-bottom:.5rem; }
+.profile-chip { display:inline-block; background:#DCE8FF; color:%NAVY%; font-weight:600; font-size:.8rem; border-radius:999px; padding:.3rem .85rem; margin:2px 6px 2px 0; }
+.profile-level { background:%NAVY%; color:#fff; } .profile-empty { color:#8A97B1; font-size:.85rem; }
+.history-heading { color:%MUTED%; font-size:.68rem; letter-spacing:.1em; font-weight:700; border-bottom:1px solid %BORDER%; padding-bottom:.5rem; }
+.history-cell { color:%TEXT%; font-size:.9rem; } .history-career { color:%ROYAL%; font-weight:700; font-size:.92rem; }
 </style>
 """
 

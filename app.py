@@ -11,7 +11,9 @@ from src.data_loader import DatasetError
 from ui.auth_pages import render_login, render_signup
 from ui.about_page import render_about
 from ui.assessment_page import render_assessment
+from ui.chat_page import render_chat
 from ui.home_page import render_home
+from ui.profile_page import render_profile
 from ui.results_page import render_results
 from ui.sidebar import render_sidebar
 from ui.state import enforce_access, init_state, is_logged_in
@@ -26,10 +28,12 @@ st.set_page_config(page_title="CareerPath AI",
 APP_RENDERERS = {"home": lambda: render_home(set(APP_RENDERERS)),
                  "assessment": lambda: render_assessment(set(APP_RENDERERS)),
                  "results": lambda: render_results(set(APP_RENDERERS)),
-                 "about": lambda: render_about(set(APP_RENDERERS))}
+                 "chat": lambda: render_chat(set(APP_RENDERERS)),
+                 "about": lambda: render_about(set(APP_RENDERERS)),
+                 "profile": render_profile}
 # Order and labels of the sidebar links (only screens that already exist are shown).
 NAV_ITEMS = {"home": "Home", "assessment": "Assessment", "results": "Results",
-             "about": "About Project"}
+             "chat": "AI Chat", "about": "About Project", "profile": "Profile"}
 AUTH_RENDERERS = {"login": render_login, "signup": render_signup}
 
 init_state()

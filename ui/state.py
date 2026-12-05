@@ -11,6 +11,7 @@ def init_state() -> None:
     st.session_state.setdefault("user", None)
     st.session_state.setdefault("results", None)
     st.session_state.setdefault("profile", None)
+    st.session_state.setdefault("chat", [])
 
 
 def is_logged_in() -> bool:
@@ -30,6 +31,7 @@ def login_user(user: dict) -> None:
 def logout() -> None:
     for key in ("user", "results", "profile"):
         st.session_state[key] = None
+    st.session_state["chat"] = []
     st.session_state["page"] = "login"
 
 

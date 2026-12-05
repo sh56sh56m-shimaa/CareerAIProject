@@ -1,6 +1,20 @@
+# virtual environments
 venv/
+.venv/
+
+# Python caches
 __pycache__/
 *.pyc
-.vscode/
-models/*.pkl
+.pytest_cache/
+
+# local user accounts (emails + password hashes) - never publish
 data/users.json
+data/*.tmp
+
+# generated model file (rebuilt automatically on first run)
+models/*.pkl
+
+# editors / OS
+.vscode/
+.DS_Store
+*.zip

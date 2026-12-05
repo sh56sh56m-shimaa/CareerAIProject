@@ -148,3 +148,80 @@ def authenticate(email: str, password: str, path: Path = DEFAULT_USERS_PATH) -> 
     if record and verify_password(password or "", record.get("salt", ""), record.get("password_hash", "")):
         return _public_user(record)
     return None
+
+
+# ------------------------------------------------------- profile / history helpers
+MAX_HISTORY = 20
+
+
+def _json_safe(value):
+    """Convert numpy numbers / odd types so the data can be saved as JSON."""
+    return json.loads(json.dumps(value, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+
+
+def update_user_profile(email: str, full_name: str, role: str,
+                        path: Path = DEFAULT_USERS_PATH) -> Tuple[bool, str]:
+    """Change the name and role of an existing account."""
+    full_name = (full_name or "").strip()
+    if not full_name:
+        return False, "Please enter your full name."
+    if role not in ROLES:
+        return False, "Please choose a valid role."
+    email = normalize_email(email)
+    try:
+        users = _load_users(path)
+    except AuthError as exc:
+        return False, str(exc)
+    if email not in users:
+        return False, "Account not found."
+    users[email]["full_name"], users[email]["role"] = full_name, role
+    try:
+        _save_users(users, path)
+    except OSError as exc:
+        return False, f"Could not save your changes: {exc}"
+    return True, "Profile updated."
+
+
+def change_password(email: str, current_password: str, new_password: str,
+                    path: Path = DEFAULT_USERS_PATH) -> Tuple[bool, str]:
+    """Replace the password after checking the current one."""
+    email = normalize_email(email)
+    try:
+        users = _load_users(path)
+    except AuthError as exc:
+        return False, str(exc)
+    record = users.get(email)
+    if not record or not verify_password(current_password or "", record.get("salt", ""),
+                                         record.get("password_hash", "")):
+        return False, "Current password is incorrect."
+    if len(new_password or "") < MIN_PASSWORD_LENGTH or not re.search(r"\d", new_password):
+        return False, f"New password must be at least {MIN_PASSWORD_LENGTH} characters and include a number."
+    record["salt"], record["password_hash"] = hash_password(new_password)
+    try:
+        _save_users(users, path)
+    except OSError as exc:
+        return False, f"Could not save your new password: {exc}"
+    return True, "Password updated."
+
+
+def add_assessment(email: str, profile: dict, results: list,
+                   path: Path = DEFAULT_USERS_PATH) -> Optional[list]:
+    """Save one finished assessment in the user's history. Returns the new history (or None)."""
+    email = normalize_email(email)
+    try:
+        users = _load_users(path)
+    except AuthError:
+        return None
+    record = users.get(email)
+    if record is None:
+        return None
+    history = record.get("assessment_history")
+    history = history if isinstance(history, list) else []
+    history.append({"completed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "profile": _json_safe(profile), "results": _json_safe(results)})
+    record["assessment_history"] = history[-MAX_HISTORY:]
+    try:
+        _save_users(users, path)
+    except OSError:
+        return None
+    return record["assessment_history"]

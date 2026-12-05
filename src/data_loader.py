@@ -32,6 +32,7 @@ def _split_list(value) -> List[str]:
 def load_careers(path=DEFAULT_DATASET_PATH) -> pd.DataFrame:
     """Read careers.csv and return a clean DataFrame.
 
+    List-like columns (separated by ';' in the CSV) become Python lists.
     Raises DatasetError with a readable message on any problem.
     """
     path = Path(path)
@@ -64,6 +65,9 @@ def load_careers(path=DEFAULT_DATASET_PATH) -> pd.DataFrame:
 
 
 def get_unique_options(careers: pd.DataFrame, column: str) -> List[str]:
-    """All distinct values of a list column, sorted case-insensitively."""
+    """All distinct values of a list column, sorted case-insensitively.
+
+    Used to fill the multi-select boxes so the UI always matches the dataset.
+    """
     values = {item for items in careers[column] for item in items}
     return sorted(values, key=str.lower)
