@@ -60,7 +60,8 @@ html, body, .stApp, [class*="css"], button, input, textarea {
     font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
 }
 .stApp { background: %BACKGROUND%; color: %TEXT%; }
-footer, [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu { display: none !important; }
+footer, [data-testid="stDecoration"], #MainMenu, [data-testid="stToolbarActions"],
+[data-testid="stMainMenu"], .stAppDeployButton { display: none !important; }
 header[data-testid="stHeader"] { background: transparent; }
 .block-container { max-width: 1100px; padding-top: 2.2rem; padding-bottom: 3rem; }
 h1, h2, h3 { color: %INK%; letter-spacing: -0.02em; font-weight: 800; }
@@ -414,6 +415,49 @@ section[data-testid="stSidebar"] .st-key-logout_btn button { border: 1px solid r
 .profile-level { background:%NAVY%; color:#fff; } .profile-empty { color:#8A97B1; font-size:.85rem; }
 .history-heading { color:%MUTED%; font-size:.68rem; letter-spacing:.1em; font-weight:700; border-bottom:1px solid %BORDER%; padding-bottom:.5rem; }
 .history-cell { color:%TEXT%; font-size:.9rem; } .history-career { color:%ROYAL%; font-weight:700; font-size:.92rem; }
+
+/* ---- compact mode for laptop screens ---- */
+@media (max-width: 1500px) {
+  html { font-size: 14px; }
+  .block-container { padding-top: 4.6rem; padding-left: 2rem; padding-right: 2rem; max-width: 1180px; }
+  section[data-testid="stSidebar"] { width: 215px !important; min-width: 215px !important; }
+  .apptop { left: 215px; height: 54px; }
+  .hero-title { font-size: 2.35rem; } .page-title { font-size: 2rem; } .section-title { font-size: 1.5rem; }
+  .st-key-hero { padding: 1.6rem; margin-bottom: 1.2rem; }
+  .res-title { font-size: 1.4rem; } .score b { font-size: 2.1rem; }
+  .nav-gap { height: .4rem; }
+  section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .25rem; }
+  section[data-testid="stSidebar"] .stButton > button { min-height: 40px; }
+}
+@media (max-width: 1250px) {
+  html { font-size: 12.5px; }
+  .block-container { padding-left: 1.2rem; padding-right: 1.2rem; padding-top: 4.2rem; }
+  section[data-testid="stSidebar"] { width: 190px !important; min-width: 190px !important; }
+  .apptop { left: 190px; height: 48px; }
+  .hero-title { font-size: 2rem; } .page-title { font-size: 1.7rem; }
+  .st-key-assess_card, .st-key-chat_head, .st-key-chat_main, .st-key-res_best, .st-key-res_2, .st-key-res_3,
+  .st-key-res_compare, .st-key-profile_hero, .st-key-profile_saved, .st-key-profile_history { padding: 1.1rem 1.2rem; }
+  .three, .three-col { grid-template-columns: 1fr; }
+}
+
+/* sidebar toggle must always be visible (Streamlit collapses the sidebar on narrow windows) */
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {
+    position: fixed !important; top: 8px; left: 10px; z-index: 1000001 !important; display: flex !important;
+    background: %NAVY% !important; border-radius: 12px; padding: 4px; box-shadow: 0 4px 12px rgba(15,32,68,.3); }
+[data-testid="stExpandSidebarButton"] *, [data-testid="stSidebarCollapsedControl"] * { color: #fff !important; fill: #fff !important; }
+@media (max-width: 900px) {
+  .apptop { left: 0; padding-left: 4rem; }
+  .block-container { padding-left: .9rem; padding-right: .9rem; }
+}
+
+/* sidebar: even spacing, icons */
+.brand { margin: .4rem 0 0 0; padding-bottom: 1.6rem; }
+.nav-gap { display: none; }
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .35rem !important; }
+section[data-testid="stSidebar"] .stButton > button { min-height: 44px !important; padding: 0 .9rem; border-radius: 12px; gap: .6rem; }
+section[data-testid="stSidebar"] .stButton > button > div { justify-content: flex-start; gap: .6rem; }
+section[data-testid="stSidebar"] .stButton > button span[data-testid="stIconMaterial"] { font-size: 1.25rem; opacity: .9; }
+section[data-testid="stSidebar"] .st-key-logout_btn button { min-height: 40px !important; }
 </style>
 """
 

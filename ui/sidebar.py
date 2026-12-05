@@ -6,6 +6,11 @@ from .state import go_to, logout
 from .theme import logo_img_tag
 
 
+NAV_ICONS = {"home": ":material/home:", "assessment": ":material/assignment:",
+             "results": ":material/insights:", "chat": ":material/forum:",
+             "about": ":material/info:", "profile": ":material/person:"}
+
+
 def _initials(name: str) -> str:
     parts = [p for p in name.split() if p]
     return "".join(p[0] for p in parts[:2]).upper() or "?"
@@ -20,7 +25,8 @@ def render_sidebar(nav_items: dict) -> None:
                     '<small>Smart career guidance</small></div></div><div class="nav-gap"></div>',
                     unsafe_allow_html=True)
         for key, label in nav_items.items():
-            st.button(label, key=f"nav_{key}", on_click=go_to, args=(key,), width="stretch")
+            st.button(label, key=f"nav_{key}", on_click=go_to, args=(key,), width="stretch",
+                      icon=NAV_ICONS.get(key))
         if page in nav_items:  # highlight the current page
             st.markdown(f"<style>section[data-testid='stSidebar'] .st-key-nav_{page} button "
                         "{ background: #1565E8 !important; color: #fff !important; "
